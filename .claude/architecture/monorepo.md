@@ -3,15 +3,14 @@
 ## Workspaces
 
 ```json
-"workspaces": ["packages/*", "!packages/native-app-wrapper", "grab-help-docs"]
+"workspaces": ["packages/*", "apps/*"]
 ```
 
-Note the **negation**: `packages/native-app-wrapper` is deliberately excluded.
-It is a Tauri scaffold with a Rust toolchain requirement — it is not installed
-by a root `npm install` and nothing at the root builds or tests it.
-
-`pnpm-workspace.yaml` lists the same globs *without* the negation, for anyone
-using pnpm.
+Everything under `packages/` and `apps/` is a workspace member, including the
+Tauri scaffold at `apps/grab-url-native-wrapper` (package name
+`native-app-wrapper`). Root `npm install` installs it; its Rust/Tauri toolchain
+is only required for `tauri` builds — Vitest coverage for its JS helpers runs
+without Rust. `pnpm-workspace.yaml` lists the same globs.
 
 ## Package manager
 
@@ -43,7 +42,7 @@ and tests are npm.
 | --- | --- | --- |
 | **Internal** | `grab-api`, `grab-url-cli`, `log-json` (`@grab-url/*`, all `"private": true`) | Never published. Compiled into `grab-url`'s `dist/` by the root build. |
 | **Published** | `api2client`, `archiver-web`, `loading-animations`, `quantum-sphere-loading-animation` | Published on their own **and** bundled into a `grab-url` entry |
-| **Excluded** | `native-app-wrapper` | Outside the workspace; its own thing |
+| **Apps** | `grab-help-docs`, `grab-url-native-wrapper`, `api2ai-mcp-generator` | Private apps under `apps/`; not published as the library |
 
 Consequence: editing `packages/grab-api/src` changes the `grab-url` package.
 There is no separate `@grab-url/grab-api` for a consumer to install, so its
@@ -64,35 +63,35 @@ turbo filters expecting the other repos' task graph; it isn't there.
 
 ## Tests
 
-All tests live in the **root `test/` folder** and run under Vitest through the
-same `vite.config.ts` as the build — so they see the same aliases and externals
-the shipped bundle does.
+Package tests live in **`packages/grab-url/test/`** and run under Vitest through
+the same `vite.config.ts` as the library build — so they see the same aliases
+and externals the shipped bundle does. There are no per-package test folders
+under `packages/*/test` for the shared suite. A new test for
+`packages/whatever/src/thing.ts` goes in `packages/grab-url/test/thing.test.ts`.
 
-```
-test/grab.test.ts          test/downloader.test.ts   test/ytdlp.test.ts
-test/api2client.test.ts    test/archiver.test.ts     test/aria2.test.ts
-test/command.test.ts       test/icon.test.ts         test/log.test.ts
-test/page-archive.test.ts
-```
+Coverage (v8) for that suite includes `packages/**/src/**` and excludes `dist`,
+`.d.ts`, Svelte sources, `svg/` and `demo/` directories. The Vitest project is
+rooted at the **monorepo**, not at `packages/grab-url` — Vitest only
+instruments files inside the project root, so rooting it at the package
+reported nothing for `grab-api`, `log-json`, `api2client` or `archiver-web`.
+That is also why every test imports a sibling package as
+`../../<package>/src/...`: the paths are relative to the test file.
 
-There are no per-package test folders. A new test for
-`packages/whatever/src/thing.ts` goes in `test/thing.test.ts`.
+The packages report is written to the repository-root `coverage/`, with paths
+relative to the repository so Codecov can map them.
 
-Coverage (v8) includes `packages/**/src/**` and excludes `dist`, `.d.ts`,
-Svelte sources, `svg/` and `demo/` directories. The Vitest project is rooted at
-the **monorepo**, not at `packages/grab-url` — Vitest only instruments files
-inside the project root, so rooting it at the package reported nothing for
-`grab-api`, `log-json`, `api2client` or `archiver-web`. That is also why every
-test imports a sibling package as `../../<package>/src/...`: the paths are
-relative to the test file, and a `../` path only ever resolved by accident
-through Vite's fallback to the project root.
+Apps that have their own suites keep Vitest + coverage under the app directory
+and upload separately in `.github/workflows/test-coverage.yml`:
 
-The report is written to the repository-root `coverage/`, with paths relative
-to the repository so Codecov can map them.
+| App | Suite | Codecov |
+| --- | --- | --- |
+| `apps/grab-help-docs` | `test/*.test.ts(x)` over code-graph | flag `grab-help-docs` |
+| `apps/grab-url-native-wrapper` | `test/*.test.mjs` over `bin/` + `scripts/` | flag `native-app-wrapper` |
+| `apps/api2ai-mcp-generator` | none | ignored in `codecov.yml` |
 
 ```bash
 npm run test
-npm run test:coverage    # what CI runs
+npm run test:coverage    # what CI runs (turbo over workspaces with the script)
 npm run test:ui
 ```
 

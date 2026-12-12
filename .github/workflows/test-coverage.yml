@@ -19,17 +19,22 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # `packages/grab-url` owns the monorepo's whole suite: its Vitest
-          # project is rooted at the repository, so it covers every package's
-          # `src/` and writes its lcov to the repository-root `coverage/`.
-          # The report carries one flag per covered package; `flag_management`
-          # in codecov.yml slices it by path so each package gets its own
-          # number.
+          # `packages/grab-url` owns the packages suite: its Vitest project is
+          # rooted at the repository, so it covers every package's `src/` and
+          # writes its lcov to the repository-root `coverage/`. The report
+          # carries one flag per covered package; `flag_management` in
+          # codecov.yml slices it by path so each package gets its own number.
           - name: packages
             dir: packages/grab-url
             script: test:coverage
             lcov: coverage/lcov.info
             flags: api2client,archiver-web,grab-api,grab-url-cli,loading-animations,log-json,quantum-sphere-loading-animation
+          # Docs app: Mermaid/code-graph unit suite under its own Vitest config.
+          - name: grab-help-docs
+            dir: apps/grab-help-docs
+            script: test:coverage
+            lcov: apps/grab-help-docs/coverage/lcov.info
+            flags: grab-help-docs
           # The Tauri wrapper keeps its own suite and its own coverage dir.
           - name: native-app-wrapper
             dir: apps/grab-url-native-wrapper

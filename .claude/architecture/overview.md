@@ -18,7 +18,7 @@ you run from a terminal is inside what you import in a browser.
 | `log-json` | `grab-url/log` | `log()` — the colored JSON structure printer and request history. |
 | `loading-animations` | `grab-url/animations` | Tree-shakable SVG spinners, single-div CSS drawings, the thinking orb, a random / hourly / daily picker over all of them, plus CLI terminal spinner frames. |
 | `quantum-sphere-loading-animation` | `grab-url/icons/quantum-sphere` | The 3D orbital loader, React and Svelte. |
-| `native-app-wrapper` | `native-app-wrapper` | Tauri scaffold packaging a site or a bundled CLI as a desktop/mobile app, driven by one JSON profile. Ships grab-url's downloader with yt-dlp as a sidecar. **Excluded from the workspace globs** (`"!packages/native-app-wrapper"`) — it installs and builds on its own. |
+| `native-app-wrapper` (`apps/grab-url-native-wrapper`) | `native-app-wrapper` | Tauri scaffold packaging a site or a bundled CLI as a desktop/mobile app, driven by one JSON profile. Ships grab-url's downloader with yt-dlp as a sidecar. Workspace member under `apps/`; Vitest covers its JS helpers without needing the Rust toolchain. |
 
 ## Inside `grab-api`
 

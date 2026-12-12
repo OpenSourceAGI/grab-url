@@ -39,10 +39,14 @@ npm run test:coverage    # what CI runs
 npm run test:cli         # a real download, end to end
 ```
 
-Tests live in `test/*.test.ts`; coverage is over `packages/**/src/**`, configured
-inside `vite.config.ts`. Add tests for behaviour changes — especially in
-`flow-control.ts` and the transfer layer, where the failure modes are timing and
-network shaped and only a test pins them down.
+Package tests live in `packages/grab-url/test/*.test.ts`; coverage for those is
+over `packages/**/src/**`, configured inside `packages/grab-url/vite.config.ts`.
+Add tests for behaviour changes — especially in `flow-control.ts` and the
+transfer layer, where the failure modes are timing and network shaped and only
+a test pins them down.
+
+App suites (when they exist) live under each app and upload separately — see
+Coverage below.
 
 ## CI
 
@@ -60,11 +64,19 @@ ships with Node 22 is npm 10, and it cannot resolve this workspace tree at all �
 Corepack activates the npm pinned by `packageManager`, so CI installs with the
 same npm as developers.
 
+### Coverage
+
 Codecov flags are named after the workspace directory (npm names like
-`@grab-url/log` are not valid flag names). Only `packages/grab-url` and
-`apps/grab-url-native-wrapper` have suites; because the `grab-url` suite covers
-every package's source in one report, `flag_management` in `codecov.yml` slices
-that report by path to give each package its own flag.
+`@grab-url/log` are not valid flag names). Suites that feed Codecov:
+
+| Workspace | How coverage is collected | Flag(s) |
+| --- | --- | --- |
+| `packages/*` (via `packages/grab-url`) | One Vitest project rooted at the monorepo; `flag_management` slices the lcov by path | `api2client`, `archiver-web`, `grab-api`, `grab-url-cli`, `loading-animations`, `log-json`, `quantum-sphere-loading-animation` |
+| `apps/grab-help-docs` | Own Vitest config; instruments code-graph components + `lib/fumadocs/code-graph` | `grab-help-docs` |
+| `apps/grab-url-native-wrapper` | Own Vitest config (`npm run coverage`) | `native-app-wrapper` |
+
+`apps/api2ai-mcp-generator` has no unit suite and stays out of Codecov
+(`codecov.yml` ignores it). Do not force coverage there until it has tests.
 
 ## Publishing
 

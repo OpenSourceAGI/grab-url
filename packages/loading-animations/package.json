@@ -1,6 +1,6 @@
 {
   "name": "loading-animations",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Tree-shakable SVG loading spinners, a thinking-orb loader, single-div CSS drawings, CLI terminal spinner frame data, and seeded random / hourly / daily picking between them. Zero dependencies.",
   "type": "module",
   "main": "./src/cli/index.js",

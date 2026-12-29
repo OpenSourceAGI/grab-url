@@ -1,6 +1,3 @@
-<!-- Copied from packages/grab-url/README.md by packages/grab-url/scripts/sync-root-readme.mjs — edit that file, not this one. -->
-
-
 <p align="center"> 
         <img src="https://i.imgur.com/HVLYLqR.png" /> <br />
     <a href="https://deepwiki.com/OpenSourceAGI/GRAB-URL"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
@@ -28,7 +25,6 @@
     <img src="https://img.shields.io/badge/Claude-D97757?logo=claude&logoColor=white" alt="Claude" /> <img src="https://img.shields.io/badge/npm-CB3837?logo=npm&logoColor=white" alt="npm" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=white" alt="React" />     <a href="https://grab.js.org"><img src="https://i.imgur.com/mbZKlD0.png" alt="grab.js.org" /></a>
    
 </p>
-<!-- template-git-repo:badges:end -->
 
 ```bash
 npm i grab-url          # ~5 kB gzipped, zero dependencies, no install scripts
@@ -38,6 +34,26 @@ npm i grab-url          # ~5 kB gzipped, zero dependencies, no install scripts
 
 **GRAB is the FBEST Request Manager: Functionally Brilliant, Elegantly Simple Tool** — One Function, no dependencies, minimalist syntax, [more features than alternatives](https://grab.js.org/docs/Comparisons)
 
+
+## Agent Skill
+
+Teach your coding agent (Claude Code, Cursor, Gemini, Codex, Antigravity, etc.) how to use this package with the [`use-grab-request`](../../skills/use-grab-request/SKILL.md) skill.
+
+**One command:**
+
+```bash
+npx skills add OpenSourceAGI/GRAB-URL@use-grab-request
+```
+
+**Or manually**, copy the skill into your agent's skills folder:
+
+```bash
+mkdir -p ~/.claude/skills/use-grab-request
+curl -fsSL https://raw.githubusercontent.com/OpenSourceAGI/GRAB-URL/master/skills/use-grab-request/SKILL.md \
+  -o ~/.claude/skills/use-grab-request/SKILL.md
+```
+
+Use `.claude/skills/use-grab-request/SKILL.md` inside a project instead of `~/.claude/...` to scope it to that repo.
 
 ### Screenshots
 
@@ -252,22 +268,3 @@ const title = await grab('https://example.com', {
 
 🌟 Star this repo so it will grow and get updates!
 
-## Agent Skill
-
-Teach your coding agent (Claude Code, Cursor, Gemini, Codex, Antigravity, etc.) how to use this package with the [`use-grab-request`](../../skills/use-grab-request/SKILL.md) skill.
-
-**One command:**
-
-```bash
-npx skills add OpenSourceAGI/GRAB-URL@use-grab-request
-```
-
-**Or manually**, copy the skill into your agent's skills folder:
-
-```bash
-mkdir -p ~/.claude/skills/use-grab-request
-curl -fsSL https://raw.githubusercontent.com/OpenSourceAGI/GRAB-URL/master/skills/use-grab-request/SKILL.md \
-  -o ~/.claude/skills/use-grab-request/SKILL.md
-```
-
-Use `.claude/skills/use-grab-request/SKILL.md` inside a project instead of `~/.claude/...` to scope it to that repo.

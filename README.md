@@ -38,6 +38,26 @@ npm i grab-url          # ~5 kB gzipped, zero dependencies, no install scripts
 
 **GRAB is the FBEST Request Manager: Functionally Brilliant, Elegantly Simple Tool** — One Function, no dependencies, minimalist syntax, [more features than alternatives](https://grab.js.org/docs/Comparisons)
 
+
+### Screenshots
+
+**Animated SVG Loading Icons with Customizable Colors**
+
+![icons](https://i.imgur.com/OqpWya1.gif)
+
+**Quantum Sphere Loader** — [live demo](https://grab.js.org/loaders/quantum-sphere)
+
+https://github.com/user-attachments/assets/903f2483-6fac-4592-be09-5fdc17196a84
+
+**Set Types for Tooltips on Request & Response**
+
+![types](https://i.imgur.com/IfR4OmC.png)
+
+**Debug Colorized log(JSON)**
+
+![Debug log](https://i.imgur.com/R8Qp6Vg.png)
+
+
 #### Requests & Data
 
 _Send anything, get back parsed data — no boilerplate per content type._
@@ -204,27 +224,6 @@ const title = await grab('https://example.com', {
  grab.defaults.baseURL = "http://localhost:8080/api/";
 ```
 
-### Screenshots
-
-**Animated SVG Loading Icons with Customizable Colors**
-
-![icons](https://i.imgur.com/OqpWya1.gif)
-
-**Quantum Sphere Loader** — [live demo](https://grab.js.org/loaders/quantum-sphere)
-
-https://github.com/user-attachments/assets/903f2483-6fac-4592-be09-5fdc17196a84
-
-**Set Types for Tooltips on Request & Response**
-
-![types](https://i.imgur.com/IfR4OmC.png)
-
-**Debug Colorized log(JSON)**
-
-![Debug log](https://i.imgur.com/R8Qp6Vg.png)
-
-**Autocomplete option names**
-
-![Autocomplete](https://i.imgur.com/XlxILJ0.png)
 
 ## Comparison of HTTP Request Libraries
 
